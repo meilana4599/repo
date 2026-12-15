@@ -31,7 +31,17 @@ jobs:
         run: npm install --no-audit --no-fund
 
       - name: Generate the Android project
-        run: npx expo prebuild -p android --no-install
+        run:npx expo prebuild -p android --no-install && sed -i "s/
+
+foojay-resolver-convention',
+
+version: '1.0.0'/
+
+foojay-resolver-convention',
+
+version: '0.8.0'/" android/
+
+settings.gradle.kts
 
       - name: Build release APK
         working-directory: android
