@@ -28,10 +28,10 @@ jobs:
         run: cat scripts/restore-icons.py.part1 scripts/restore-icons.py.part2 scripts/restore-icons.py.part3 > /tmp/restore-icons.py && python3 /tmp/restore-icons.py
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
-
+        run: npm install --no-audit --no-fund && python3 scripts/fix-foojay.py
+        
       - name: Generate the Android project
-        run:npx expo prebuild -p android --no-install && sed -i "s/
+        run: npx expo prebuild -p android --no-install
 
 foojay-resolver-convention',
 
